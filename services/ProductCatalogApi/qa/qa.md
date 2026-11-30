@@ -33,7 +33,7 @@
 | QA-12 | `POST /api/categories` with an existing name in another case ("books") | 409 Conflict, nothing saved | Pass (2026-11-30) | evidence/20261130-QA-10-create-category.txt |
 | QA-13 | Category form: submit with empty name | Message «❌ يجب إضافة اسم الفئة» under the field, no request sent | Pass — checked in Chrome (page elements) | evidence/20261130-QA-10-create-category.txt |
 | QA-14 | Category form: submit "books" | POST → 409, message «⚠️ الفئة «books» موجودة من قبل.» under the field | Pass — checked in Chrome (network + page elements) | evidence/20261130-QA-10-create-category.txt |
-| QA-15 | Category form: add a new name | 201, success message, new category appears in the product form dropdown | Not run yet — would add a permanent category to the real database (no delete endpoint); waiting for the owner's OK | — |
+| QA-15 | Category form: add a new name | 201, success message, new category appears in the product form dropdown | Pass (2026-11-30, with the owner's OK) — "Toys" added: POST 201, then GET 200; message «✅ تمت إضافة الفئة «Toys».»; dropdown now Electronics, Books, Clothing, Toys | evidence/20261130-QA-10-create-category.txt |
 | QA-16 | Angular unit tests | `ng test` passes (incl. 4 `CategoryFormComponent` specs) | Pass — 9 of 9 | evidence/20261130-QA-10-create-category.txt |
 
 ## Regression checklist (run after any API change)

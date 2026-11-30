@@ -12,7 +12,11 @@ Client (Claude in Chrome, http://localhost:4200):
   Console: no errors.
   Screenshot not taken: Chrome tab did not render for the extension (captureScreenshot timed out).
 
-Success path (QA-15): not run — it writes a permanent category to the real database.
+Success path (QA-15), run with the owner's OK:
+  "Toys" + إضافة -> POST /api/categories 201, then GET /api/categories 200
+                    ".category-form .success" = ["✅ تمت إضافة الفئة «Toys»."]
+                    product form dropdown: Electronics, Books, Clothing, Toys
+  Note: "Toys" is now a real category in the database (no delete endpoint yet).
 
 Angular unit tests (ng test --watch=false --browsers=ChromeHeadless):
   Executed 9 of 9 SUCCESS
