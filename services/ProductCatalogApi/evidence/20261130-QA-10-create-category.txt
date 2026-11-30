@@ -1,0 +1,18 @@
+QA-10..QA-16 — add category (2026-11-30, branch feature/client-create-category)
+
+API (Invoke-WebRequest, POST http://localhost:5233/api/categories):
+  {"categoryName":"  "}    -> 400
+  {"categoryName":"X"}     -> 400
+  {"categoryName":"books"} -> 409   (Books already exists; nothing saved)
+
+Client (Claude in Chrome, http://localhost:4200):
+  Empty name + إضافة   -> ".category-form .error" = ["❌ يجب إضافة اسم الفئة"], no request sent
+  "books" + إضافة      -> network: OPTIONS 204, POST /api/categories 409
+                          ".category-form .error" = ["⚠️ الفئة «books» موجودة من قبل."]
+  Console: no errors.
+  Screenshot not taken: Chrome tab did not render for the extension (captureScreenshot timed out).
+
+Success path (QA-15): not run — it writes a permanent category to the real database.
+
+Angular unit tests (ng test --watch=false --browsers=ChromeHeadless):
+  Executed 9 of 9 SUCCESS
