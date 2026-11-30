@@ -1,6 +1,16 @@
 @ProductCatalogApi_HostAddress = http://localhost:5233
 
-GET {{ProductCatalogApi_HostAddress}}/weatherforecast/
+GET {{ProductCatalogApi_HostAddress}}/api/categories
 Accept: application/json
+
+###
+
+# Create a category (201 Created; 400 if the name is empty or not 2-50 characters; 409 if it already exists)
+POST {{ProductCatalogApi_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "categoryName": "Toys"
+}
 
 ###

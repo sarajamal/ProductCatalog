@@ -14,4 +14,9 @@ export class CategoryService {
   getAll(): Observable<Category[]> {
     return this.http.get<Category[]>(API_URL);
   }
+
+  // POST /api/categories — the id comes back from the database
+  create(categoryName: string): Observable<Category> {
+    return this.http.post<Category>(API_URL, { categoryName });
+  }
 }

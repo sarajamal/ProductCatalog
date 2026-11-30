@@ -35,4 +35,45 @@ public class CategoriesController : ControllerBase
 
         return category;
     }
+
+    // POST: api/categories
+    [HttpPost]
+    public async Task<ActionResult<Category>> CreateCategory(CreateCategoryRequest request)
+    {
+        var name = request.CategoryName?.Trim() ?? string.Empty;
+
+        if (name.Length == 0)
+        {
+            ModelState.AddModelError(nameof(Category.CategoryName), "Category name is required.");
+        }
+        else if (name.Length < CategoryNameMinLength || name.Length > CategoryNameMaxLength)
+        {
+            ModelState.AddModelError(nameof(Category.CategoryName),
+                $"Category name must be between {CategoryNameMinLength} and {CategoryNameMaxLength} characters.");
+        }
+        if (!ModelState.IsValid)
+        {
+            return ValidationProblem(ModelState);
+        }
+
+        // Names are unique regardless of letter case ("books" = "Books")
+        var lowerName = name.ToLower();
+        var exists = await _context.Categories.AnyAsync(c => c.CategoryName.ToLower() == lowerName);
+        if (exists)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status409Conflict,
+                title: "Category already exists.",
+                detail: $"A category named '{name}' already exists.");
+        }
+
+        var category = new Category { CategoryName = name };
+        _context.Categories.Add(category);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetCategory), new { id = category.CategoryId }, category);
+    }
+
+    private const int CategoryNameMinLength = 2;
+    private const int CategoryNameMaxLength = 50;
 }

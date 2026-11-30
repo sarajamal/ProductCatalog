@@ -39,6 +39,11 @@ export class ProductFormComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     // No category is pre-selected: the user must choose one ("اختر الفئة المناسبة")
+    this.loadCategories();
+  }
+
+  // Also called after a new category is added, so it shows in the dropdown
+  loadCategories(): void {
     this.categoryService.getAll().subscribe({
       next: (data) => (this.categories = data),
       error: () => (this.errorMessage = 'تعذّر تحميل الفئات.')

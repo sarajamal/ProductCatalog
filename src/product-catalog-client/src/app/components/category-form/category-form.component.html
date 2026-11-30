@@ -1,0 +1,26 @@
+<div class="category-form">
+  <h2>إضافة فئة جديدة</h2>
+
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <form (ngSubmit)="save()" #f="ngForm" novalidate>
+    <label>
+      <span>اسم الفئة <span class="required">*</span></span>
+      <!-- pattern: at least one non-space character, so "   " counts as empty -->
+      <input type="text" name="categoryName" [(ngModel)]="categoryName" #name="ngModel"
+             required minlength="2" maxlength="50" pattern=".*\S.*"
+             (ngModelChange)="clearServerError()" />
+      <ng-container *ngIf="name.invalid && name.touched">
+        <small class="error" *ngIf="name.errors?.['required'] || name.errors?.['pattern']">❌ يجب إضافة اسم الفئة</small>
+        <small class="error" *ngIf="name.errors?.['minlength']">❌ اسم الفئة لازم يكون حرفين على الأقل</small>
+      </ng-container>
+      <small class="error" *ngIf="serverError">{{ serverError }}</small>
+      <small class="hint">من 2 إلى 50 حرف، وما يتكرر.</small>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">إضافة</button>
+      <button type="button" (click)="cancel()">إلغاء</button>
+    </div>
+  </form>
+</div>
