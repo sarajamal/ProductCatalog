@@ -24,6 +24,13 @@
 | QA-08 | Products with stock below 20 are highlighted | Red row, red stock number, "مخزون منخفض" badge, alert line with the count | Pass — no real product is below 20, so two stock values were changed in the browser only (nothing saved) to preview: 2 rows red, alert "2 منتج" | evidence/20261122-QA-07-low-stock-sort.jpg |
 | QA-09 | Angular compiles | `ng build --configuration development` succeeds | Pass (clean copy, npm ci) | — |
 
+## Client — product count in the list title (2026-12-21, branch `feature/client-product-count`)
+
+| ID | Case | Expected | Result | Evidence |
+|---|---|---|---|---|
+| QA-18 | Product list title shows how many products there are | "المنتجات (12)" with the current 12 products | Pass — verified in Chrome at http://localhost:4200, no console errors | evidence/20261221-QA-18-product-count.jpg |
+| QA-19 | Count is hidden while loading and when there are no products | No count shown | Pass — unit tests in `product-list.component.spec.ts` (7 of 7 Angular tests pass), `npm run build` succeeds | — |
+
 ## Regression checklist (run after any API change)
 - [ ] `GET /api/products` returns list with categories
 - [ ] `POST /api/products` with price 0 → 400 with `Price` error
