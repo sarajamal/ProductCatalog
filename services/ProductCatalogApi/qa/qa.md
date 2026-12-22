@@ -31,6 +31,13 @@
 | QA-18 | Product list title shows how many products there are | "المنتجات (12)" with the current 12 products | Pass — verified in Chrome at http://localhost:4200, no console errors | evidence/20261221-QA-18-product-count.jpg |
 | QA-19 | Count is hidden while loading and when there are no products | No count shown | Pass — unit tests in `product-list.component.spec.ts` (7 of 7 Angular tests pass), `npm run build` succeeds | — |
 
+## Client — remove the product count from the list title (2026-12-22, branch `feature/client-remove-product-count`)
+
+| ID | Case | Expected | Result | Evidence |
+|---|---|---|---|---|
+| QA-20 | Product list title shows no count | Title is just "المنتجات" (replaces QA-18 / QA-19) | Pass — verified in Chrome at http://localhost:4200, no console errors | evidence/20261222-QA-20-remove-product-count.jpg |
+| QA-21 | Unit tests catch the change | Old count test fails after the edit; updated test passes | Pass — before the test update: 1 FAILED, 6 SUCCESS; after: 6 of 6 SUCCESS | — |
+
 ## Regression checklist (run after any API change)
 - [ ] `GET /api/products` returns list with categories
 - [ ] `POST /api/products` with price 0 → 400 with `Price` error
