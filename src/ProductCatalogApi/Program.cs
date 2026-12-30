@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ProductCatalogApi.Data;
 
+// Product Catalog API startup file
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
